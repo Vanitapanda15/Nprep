@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPrep Referral - Mobile Mockups</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: #f5f5f7;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 { font-size: 28px; font-weight: 700; color: #1a1a2e; margin-bottom: 8px; }
+  .subtitle { font-size: 15px; color: #666; margin-bottom: 40px; text-align: center; }
+  .mockup-grid { display: flex; flex-wrap: wrap; gap: 32px; justify-content: center; max-width: 1400px; }
+  .mockup-group { display: flex; flex-direction: column; align-items: center; }
+  .mockup-label { font-size: 13px; font-weight: 600; color: #333; margin-top: 16px; text-align: center; max-width: 280px; }
+  .phone {
+    width: 375px; height: 812px; background: #fff; border-radius: 44px;
+    overflow: hidden; position: relative; box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+  }
+  .phone-notch { width: 150px; height: 30px; background: #000; border-radius: 0 0 18px 18px; position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 10; }
+  .phone-status { display: flex; justify-content: space-between; padding: 14px 28px 8px; font-size: 12px; font-weight: 600; color: #333; position: relative; z-index: 5; }
+  .screen { padding: 8px 20px 0; height: calc(100% - 44px); overflow-y: auto; position: relative; }
+  .screen::-webkit-scrollbar { display: none; }
+  :root {
+    --primary: #6C5CE7; --primary-light: #a78bfa; --primary-dark: #5b4bd4;
+    --surface: #ffffff; --bg: #f8f9fc; --text: #1a1a2e; --text-secondary: #6b7280;
+    --border: #e5e7eb; --success: #10b981; --warning: #f59e0b;
+    --g1: linear-gradient(135deg, #6C5CE7, #a78bfa);
+    --g2: linear-gradient(135deg, #3b82f6, #60a5fa);
+    --g3: linear-gradient(135deg, #10b981, #34d399);
+  }
+  .header-home { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+  .header-home h2 { font-size: 20px; font-weight: 700; color: var(--text); }
+  .header-actions { display: flex; gap: 12px; }
+  .icon-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: default; }
+  .earnings-card { background: var(--g1); border-radius: 16px; padding: 24px; color: #fff; margin: 8px 0 16px; position: relative; overflow: hidden; }
+  .earnings-card::before { content: ''; position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: rgba(255,255,255,0.08); border-radius: 50%; }
+  .earnings-label { font-size: 13px; opacity: 0.8; font-weight: 500; }
+  .earnings-amount { font-size: 36px; font-weight: 800; margin: 4px 0; letter-spacing: -1px; }
+  .earnings-sub { font-size: 13px; opacity: 0.85; display: flex; gap: 16px; margin-top: 4px; }
+  .earnings-sub span { display: flex; align-items: center; gap: 4px; }
+  .cta-button { width: 100%; padding: 16px; border: none; border-radius: 14px; font-size: 16px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: default; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .cta-button.primary { background: var(--g1); color: #fff; }
+  .cta-button.secondary { background: var(--surface); color: var(--primary); border: 1.5px solid var(--primary); }
+  .section-title { font-size: 16px; font-weight: 600; color: var(--text); margin: 20px 0 12px; display: flex; justify-content: space-between; align-items: center; }
+  .section-title .see-all { font-size: 13px; font-weight: 500; color: var(--primary); }
+  .referral-item { display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--surface); border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--border); }
+  .referral-avatar { width: 40px; height: 40px; border-radius: 50%; background: #e8e0ff; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .referral-info { flex: 1; }
+  .referral-name { font-size: 14px; font-weight: 600; color: var(--text); }
+  .referral-status { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .referral-status.pending { color: var(--warning); }
+  .referral-status.success { color: var(--success); }
+  .badge { font-size: 12px; padding: 4px 10px; border-radius: 100px; font-weight: 500; }
+  .badge.pending { background: #fef3c7; color: #92400e; }
+  .badge.success { background: #d1fae5; color: #065f46; }
+  .action-card { display: flex; align-items: center; gap: 16px; padding: 18px; background: var(--surface); border-radius: 14px; border: 1px dashed var(--primary); margin: 12px 0; cursor: default; }
+  .action-icon { width: 48px; height: 48px; border-radius: 12px; background: #ede9fe; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+  .action-text h4 { font-size: 14px; font-weight: 600; color: var(--text); }
+  .action-text p { font-size: 12px; color: var(--text-secondary); }
+  .invite-option { display: flex; align-items: center; gap: 16px; padding: 16px; background: var(--surface); border-radius: 14px; margin-bottom: 10px; border: 1px solid var(--border); cursor: default; }
+  .invite-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .invite-icon.whatsapp { background: #dcfce7; }
+  .invite-icon.sms { background: #dbeafe; }
+  .invite-icon.link { background: #ede9fe; }
+  .invite-text { flex: 1; }
+  .invite-text h4 { font-size: 14px; font-weight: 600; }
+  .invite-text p { font-size: 12px; color: var(--text-secondary); }
+  .invite-arrow { color: var(--text-secondary); font-size: 18px; }
+  .reward-badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; background: #fef3c7; border-radius: 100px; font-size: 11px; font-weight: 600; color: #92400e; margin-top: 4px; }
+  .wp-header { background: #075e54; margin: -8px -20px 0; padding: 16px 20px; color: #fff; display: flex; align-items: center; gap: 12px; }
+  .wp-header .back { font-size: 20px; }
+  .wp-header .name { font-size: 15px; font-weight: 600; flex: 1; }
+  .wp-chat { background: #e5ddd5; padding: 12px 16px; min-height: 400px; }
+  .wp-bubble { background: #fff; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #333; box-shadow: 0 1px 2px rgba(0,0,0,0.08); max-width: 85%; margin-bottom: 8px; }
+  .wp-bubble.sent { margin-left: auto; background: #dcf8c6; }
+  .wp-time { text-align: right; font-size: 11px; color: #999; margin-top: 4px; }
+  .wp-input-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #f0f0f0; }
+  .wp-input-bar input { flex: 1; padding: 10px 16px; border-radius: 24px; border: none; font-size: 14px; font-family: 'Inter', sans-serif; outline: none; }
+  .send-btn { width: 36px; height: 36px; border-radius: 50%; background: #00a884; border: none; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: default; flex-shrink: 0; }
+  .wallet-header { text-align: center; padding: 24px 0; }
+  .wallet-balance { font-size: 42px; font-weight: 800; color: var(--text); letter-spacing: -1px; }
+  .wallet-label { font-size: 14px; color: var(--text-secondary); margin-top: 4px; }
+  .wallet-actions { display: flex; gap: 12px; margin: 16px 0; }
+  .wallet-action-btn { flex: 1; padding: 14px; border-radius: 12px; border: none; font-size: 13px; font-weight: 600; font-family: 'Inter', sans-serif; cursor: default; text-align: center; }
+  .wallet-action-btn.primary { background: var(--g1); color: #fff; }
+  .wallet-action-btn.outline { background: var(--surface); color: var(--primary); border: 1.5px solid var(--primary); }
+  .transaction-item { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .tx-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .tx-icon.credit { background: #d1fae5; }
+  .tx-icon.debit { background: #fee2e2; }
+  .tx-icon.pending { background: #fef3c7; }
+  .tx-info { flex: 1; }
+  .tx-title { font-size: 13px; font-weight: 600; }
+  .tx-date { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .tx-amount { font-weight: 600; font-size: 14px; }
+  .tx-amount.credit { color: var(--success); }
+  .tx-amount.debit { color: #ef4444; }
+  .tab-bar { display: flex; gap: 0; background: var(--surface); border-radius: 12px; padding: 4px; margin: 12px 0; border: 1px solid var(--border); }
+  .tab-item { flex: 1; text-align: center; padding: 10px; font-size: 13px; font-weight: 500; color: var(--text-secondary); border-radius: 10px; cursor: default; }
+  .tab-item.active { background: var(--primary); color: #fff; }
+  .history-item { display: flex; align-items: center; gap: 12px; padding: 14px; background: var(--surface); border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--border); }
+  .history-status { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .history-status.completed { background: var(--success); }
+  .history-status.pending { background: var(--warning); }
+  .squad-section { background: linear-gradient(135deg, #ede9fe, #e0e7ff); border-radius: 16px; padding: 20px; margin: 12px 0; }
+  .squad-title { font-size: 16px; font-weight: 700; color: var(--primary-dark); }
+  .squad-desc { font-size: 13px; color: #6d28d9; opacity: 0.8; margin: 4px 0 12px; }
+  .squad-members { display: flex; gap: 8px; margin: 8px 0; }
+  .squad-member { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary-light); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: var(--primary); }
+  .squad-member.add { border: 2px dashed var(--primary-light); color: var(--primary-light); font-size: 18px; }
+  .squad-benefits { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+  .squad-benefit { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text); padding: 8px 12px; background: rgba(255,255,255,0.7); border-radius: 8px; }
+  .pricing-item { display: flex; justify-content: space-between; padding: 10px 0; font-size: 14px; }
+  .pricing-item .label { color: var(--text-secondary); }
+  .pricing-item .original { text-decoration: line-through; color: var(--text-secondary); font-size: 13px; }
+  .pricing-item .discounted { font-weight: 700; color: var(--text); }
+  .pricing-item .saved { color: var(--success); font-weight: 600; }
+  .divider { height: 1px; background: var(--border); margin: 8px 0; }
+  .success-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px 20px; }
+  .success-icon { width: 80px; height: 80px; border-radius: 50%; background: #d1fae5; display: flex; align-items: center; justify-content: center; font-size: 40px; margin-bottom: 20px; }
+  .success-title { font-size: 22px; font-weight: 700; color: var(--text); }
+  .success-text { font-size: 14px; color: var(--text-secondary); margin: 8px 0 24px; line-height: 1.5; }
+  .reward-card { width: 100%; background: linear-gradient(135deg, #ede9fe, #f5f3ff); border-radius: 16px; padding: 20px; display: flex; justify-content: space-between; align-items: center; margin: 8px 0; border: 1px solid #c4b5fd; }
+  .reward-card .left { text-align: left; }
+  .reward-card .label { font-size: 12px; color: #6d28d9; font-weight: 500; }
+  .reward-card .value { font-size: 20px; font-weight: 700; color: var(--primary-dark); }
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; }
+  .progress-ring { width: 80px; height: 80px; border-radius: 50%; background: conic-gradient(var(--primary) 0deg 240deg, var(--border) 240deg 360deg); display: flex; align-items: center; justify-content: center; }
+  .progress-ring-inner { width: 64px; height: 64px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; flex-direction: column; }
+  .progress-ring-inner .num { font-size: 18px; font-weight: 700; color: var(--primary); }
+  .progress-ring-inner .lbl { font-size: 9px; color: var(--text-secondary); }
+  .milestone-track { display: flex; justify-content: space-between; margin: 20px 0; position: relative; padding: 0 4px; }
+  .milestone-track::before { content: ''; position: absolute; top: 12px; left: 16px; right: 16px; height: 3px; background: var(--border); z-index: 0; border-radius: 2px; }
+  .milestone { display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 2; }
+  .milestone-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--surface); border: 3px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--primary); }
+  .milestone-dot.completed { background: var(--primary); color: #fff; }
+  .milestone-dot.locked { border-color: #d1d5db; color: #d1d5db; }
+  .milestone-label { font-size: 11px; color: var(--text-secondary); font-weight: 500; text-align: center; }
+  .milestone-reward { font-size: 10px; color: var(--text-secondary); }
+  .empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; text-align: center; }
+  .empty-icon { font-size: 56px; margin-bottom: 16px; opacity: 0.6; }
+  .empty-title { font-size: 18px; font-weight: 600; color: var(--text); }
+  .empty-text { font-size: 13px; color: var(--text-secondary); margin: 8px 0 20px; line-height: 1.5; max-width: 280px; }
+  .landing-header { background: var(--g1); margin: -8px -20px 0; padding: 48px 24px 32px; text-align: center; color: #fff; }
+  .landing-header .friend-name { font-size: 14px; opacity: 0.9; }
+  .landing-header .offer-text { font-size: 26px; font-weight: 800; margin: 8px 0; }
+  .landing-header .offer-sub { font-size: 14px; opacity: 0.85; }
+  .landing-avatar { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 24px; margin: 0 auto 12px; }
+  @media (max-width: 850px) { .phone { width: 340px; height: 740px; } .screen { padding: 8px 16px 0; } body { padding: 20px; } }
+</style>
+</head>
+<body>
+<h1>NPrep Referral Experience</h1>
+<p class="subtitle">High-Fidelity Mobile Mockups for V1 Referral Program</p>
+
+<div class="mockup-grid">
+
+<!-- Screen 1: Referral Home -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;">
+      <div class="header-home">
+        <h2>Refer & Earn</h2>
+        <div class="header-actions"><div class="icon-btn">🔔</div></div>
+      </div>
+      <div class="earnings-card">
+        <div class="earnings-label">Your Wallet Balance</div>
+        <div class="earnings-amount">&#8377;1,500</div>
+        <div class="earnings-sub">
+          <span>✅ 3 Friends Joined</span>
+          <span>🎯 &#8377;500 Pending</span>
+        </div>
+      </div>
+      <button class="cta-button primary" style="margin:4px 0 16px;">📤 Invite Friends</button>
+      <div class="action-card">
+        <div class="action-icon">👥</div>
+        <div class="action-text">
+          <h4>Buy Together & Save Up to 20%</h4>
+          <p>Form a study squad with your friends</p>
+        </div>
+        <span style="color:var(--primary); font-weight:600;">→</span>
+      </div>
+      <div class="section-title"><span>Recent Referrals</span><span class="see-all">See All</span></div>
+      <div class="referral-item">
+        <div class="referral-avatar">👩</div>
+        <div class="referral-info">
+          <div class="referral-name">Neha Sharma</div>
+          <div class="referral-status success">Completed • Earned &#8377;500</div>
+        </div>
+        <span class="badge success">Paid</span>
+      </div>
+      <div class="referral-item">
+        <div class="referral-avatar">👨</div>
+        <div class="referral-info">
+          <div class="referral-name">Rahul Verma</div>
+          <div class="referral-status pending">Signed up • Awaiting purchase</div>
+        </div>
+        <span class="badge pending">Pending</span>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">Referral Home • Wallet balance, CTA, recent activity</div>
+</div>
+
+<!-- Screen 2: Invite Friends -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;">
+      <div class="header-home">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span style="font-size:20px;cursor:default;">←</span>
+          <h2 style="font-size:18px;">Invite Friends</h2>
+        </div>
+      </div>
+      <p style="font-size:13px;color:var(--text-secondary);margin:4px 0 16px;">Share your referral link and earn &#8377;500 when your friend purchases</p>
+      <div class="invite-option">
+        <div class="invite-icon whatsapp">💬</div>
+        <div class="invite-text">
+          <h4>WhatsApp</h4>
+          <p>Share with friends & groups</p>
+          <div class="reward-badge">🎁 You earn &#8377;500</div>
+        </div>
+        <span class="invite-arrow">→</span>
+      </div>
+      <div class="invite-option">
+        <div class="invite-icon sms">✉️</div>
+        <div class="invite-text">
+          <h4>SMS</h4>
+          <p>Send via text message</p>
+        </div>
+        <span class="invite-arrow">→</span>
+      </div>
+      <div class="invite-option">
+        <div class="invite-icon link">🔗</div>
+        <div class="invite-text">
+          <h4>Copy Link</h4>
+          <p>nprep.in/refer/NPREP-A7K3M</p>
+        </div>
+        <span class="invite-arrow">📋</span>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:#ede9fe;border-radius:12px;">
+        <h4 style="font-size:14px;font-weight:600;color:var(--primary-dark);">How it works</h4>
+        <div style="display:flex;gap:12px;margin-top:10px;">
+          <div style="text-align:center;flex:1;">
+            <div style="font-size:20px;">📤</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Share link</div>
+          </div>
+          <div style="text-align:center;flex:1;">
+            <div style="font-size:20px;">📝</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Friend signs up</div>
+          </div>
+          <div style="text-align:center;flex:1;">
+            <div style="font-size:20px;">🛒</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">They purchase</div>
+          </div>
+          <div style="text-align:center;flex:1;">
+            <div style="font-size:20px;">🎉</div>
+            <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">You earn &#8377;500</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">Invite Friends Screen • Share options with WhatsApp, SMS, Copy</div>
+</div>
+
+<!-- Screen 3: WhatsApp Share -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="padding:0;">
+      <div class="wp-header">
+        <span class="back">←</span>
+        <span class="name">Neha Sharma</span>
+        <span style="font-size:18px;">📞</span>
+      </div>
+      <div class="wp-chat">
+        <div class="wp-bubble sent">
+          <div><strong>Maine NPrep join kiya hai!</strong></div>
+          <div style="margin-top:4px;">Nursing exams ki taiyari ke liye bahut helpful hai. AIIMS faculty se expert lectures milte hain.</div>
+          <div style="margin-top:6px;">Tu bhi le! Mere referral link se <strong>&#8377;1,000 ka discount</strong> milega.</div>
+          <div style="margin-top:8px;padding:8px 12px;background:#e8e8e8;border-radius:8px;font-size:12px;color:#075e54;">
+            🔗 nprep.in/refer/NPREP-A7K3M
+          </div>
+          <div class="wp-time">9:41 PM</div>
+        </div>
+        <div style="text-align:center;margin:16px 0;font-size:12px;color:#999;">Your referral link is pre-filled. Just hit send!</div>
+      </div>
+      <div class="wp-input-bar">
+        <span style="font-size:20px;">😊</span>
+        <input type="text" placeholder="Type a message" value="">
+        <div class="send-btn">📤</div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">WhatsApp Share • Pre-filled Hinglish message with referral link</div>
+</div>
+
+<!-- Screen 4: Reward Wallet -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;">
+      <div class="header-home"><h2>My Wallet</h2></div>
+      <div class="wallet-header">
+        <div class="wallet-balance">&#8377;1,500</div>
+        <div class="wallet-label">Available Balance</div>
+      </div>
+      <div class="wallet-actions">
+        <div class="wallet-action-btn primary">Use Wallet</div>
+        <div class="wallet-action-btn outline">Add Money</div>
+      </div>
+      <div class="section-title"><span>Transaction History</span></div>
+      <div class="transaction-item">
+        <div class="tx-icon credit">📥</div>
+        <div class="tx-info">
+          <div class="tx-title">Referral Reward - Neha Sharma</div>
+          <div class="tx-date">Jun 28, 2026</div>
+        </div>
+        <div class="tx-amount credit">+&#8377;500</div>
+      </div>
+      <div class="transaction-item">
+        <div class="tx-icon credit">📥</div>
+        <div class="tx-info">
+          <div class="tx-title">Referral Reward - Anjali Singh</div>
+          <div class="tx-date">Jun 22, 2026</div>
+        </div>
+        <div class="tx-amount credit">+&#8377;500</div>
+      </div>
+      <div class="transaction-item">
+        <div class="tx-icon pending">⏳</div>
+        <div class="tx-info">
+          <div class="tx-title">Referral Reward - Rahul Verma</div>
+          <div class="tx-date">Pending • Awaiting purchase</div>
+        </div>
+        <div class="tx-amount credit" style="color:var(--warning);">+&#8377;500</div>
+      </div>
+      <div class="transaction-item">
+        <div class="tx-icon credit">📥</div>
+        <div class="tx-info">
+          <div class="tx-title">Referral Reward - Priya Patel</div>
+          <div class="tx-date">Jun 15, 2026</div>
+        </div>
+        <div class="tx-amount credit">+&#8377;500</div>
+      </div>
+      <div class="transaction-item">
+        <div class="tx-icon debit">📤</div>
+        <div class="tx-info">
+          <div class="tx-title">Rapid Revision Purchase</div>
+          <div class="tx-date">Jun 10, 2026</div>
+        </div>
+        <div class="tx-amount debit" style="color:#ef4444;">-&#8377;500</div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">Reward Wallet • Balance, transaction history, Use Wallet CTA</div>
+</div>
+
+<!-- Screen 5: Referral History -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;">
+      <div class="header-home"><h2>Referral History</h2></div>
+      <div class="tab-bar">
+        <div class="tab-item active">All</div>
+        <div class="tab-item">Completed</div>
+        <div class="tab-item">Pending</div>
+      </div>
+      <div class="history-item">
+        <div class="history-status completed"></div>
+        <div class="referral-avatar" style="width:36px;height:36px;">👩</div>
+        <div class="referral-info">
+          <div class="referral-name">Neha Sharma</div>
+          <div class="referral-status success">GOLD • Jun 28 • Earned &#8377;500</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-status completed"></div>
+        <div class="referral-avatar" style="width:36px;height:36px;">👩</div>
+        <div class="referral-info">
+          <div class="referral-name">Anjali Singh</div>
+          <div class="referral-status success">Rapid Revision • Jun 22 • Earned &#8377;500</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-status pending"></div>
+        <div class="referral-avatar" style="width:36px;height:36px;">👨</div>
+        <div class="referral-info">
+          <div class="referral-name">Rahul Verma</div>
+          <div class="referral-status pending">Signed up • Waiting for purchase</div>
+        </div>
+      </div>
+      <div class="history-item">
+        <div class="history-status completed"></div>
+        <div class="referral-avatar" style="width:36px;height:36px;">👩</div>
+        <div class="referral-info">
+          <div class="referral-name">Priya Patel</div>
+          <div class="referral-status success">GOLD • Jun 15 • Earned &#8377;500</div>
+        </div>
+      </div>
+      <div style="margin-top:20px;padding:16px;background:#ede9fe;border-radius:12px;text-align:center;">
+        <p style="font-size:13px;color:var(--primary-dark);font-weight:500;">📊 You've referred <strong>4 friends</strong> and earned <strong>&#8377;2,000</strong></p>
+        <p style="font-size:12px;color:#6d28d9;margin-top:4px;">Refer 1 more to unlock &#8377;500 bonus!</p>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">Referral History • Status tracking with tabs and progress</div>
+</div>
+
+<!-- Screen 6: Buy Together Checkout -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;">
+      <div class="header-home"><h2>Checkout</h2></div>
+      <div style="padding:12px;background:var(--surface);border-radius:14px;border:1px solid var(--border);">
+        <div style="display:flex;gap:12px;">
+          <div style="width:48px;height:48px;border-radius:10px;background:#ede9fe;display:flex;align-items:center;justify-content:center;font-size:24px;">💎</div>
+          <div>
+            <h3 style="font-size:15px;font-weight:600;">NPrep GOLD</h3>
+            <p style="font-size:12px;color:var(--text-secondary);">1 Year Access • All Content</p>
+          </div>
+        </div>
+      </div>
+      <div class="squad-section">
+        <div class="squad-title">👥 Study Squad</div>
+        <div class="squad-desc">Invite friends and save up to 20% on each plan</div>
+        <div class="squad-members">
+          <div class="squad-member">👤</div>
+          <div class="squad-member add">+</div>
+          <div class="squad-member add">+</div>
+          <div class="squad-member add">+</div>
+        </div>
+        <div style="font-size:12px;color:var(--primary-dark);font-weight:500;margin:4px 0;">You (Squad Leader)</div>
+        <div class="squad-benefits">
+          <div class="squad-benefit"><span class="emoji">✅</span> 2 members = 10% off each</div>
+          <div class="squad-benefit"><span class="emoji">✅</span> 3 members = 15% off each</div>
+          <div class="squad-benefit"><span class="emoji">✅</span> 4+ members = 20% off each</div>
+        </div>
+        <button class="cta-button secondary" style="font-size:14px;padding:12px;">📤 Invite Friends to Join Squad</button>
+      </div>
+      <div class="pricing-item"><span class="label">Plan Price</span><span class="original">&#8377;15,999</span></div>
+      <div class="pricing-item"><span class="label">Squad Discount (15%)</span><span class="saved">-&#8377;2,400</span></div>
+      <div class="pricing-item"><span class="label">Wallet Credit</span><span class="saved">-&#8377;500</span></div>
+      <div class="divider"></div>
+      <div class="pricing-item"><span class="label" style="font-weight:600;">Total</span><span class="discounted" style="font-size:18px;">&#8377;13,099</span></div>
+      <button class="cta-button primary" style="margin-top:12px;">Proceed to Payment</button>
+    </div>
+  </div>
+  <div class="mockup-label">Buy Together Checkout • Squad formation with tiered discounts</div>
+</div>
+
+<!-- Screen 7: Referral Success -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;">
+      <div class="success-screen">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">Congratulations!</div>
+        <div class="success-text">Your friend Neha purchased NPrep GOLD.<br>You both saved big!</div>
+        <div class="reward-card">
+          <div class="left">
+            <div class="label">You Earned</div>
+            <div class="value">&#8377;500</div>
+            <div style="font-size:11px;color:#6d28d9;margin-top:2px;">Added to your Wallet</div>
+          </div>
+          <div style="text-align:right;">
+            <div class="label">Neha Saved</div>
+            <div style="font-size:18px;font-weight:700;color:var(--success);">&#8377;1,000</div>
+          </div>
+        </div>
+        <div style="width:100%;padding:16px;background:#d1fae5;border-radius:12px;margin:12px 0;display:flex;align-items:center;gap:12px;">
+          <span style="font-size:24px;">🏆</span>
+          <div style="text-align:left;font-size:13px;color:#065f46;">
+            <strong>You're on a roll!</strong><br>3 friends joined this month. Share with 2 more to unlock &#8377;500 bonus.
+          </div>
+        </div>
+        <button class="cta-button primary" style="margin-top:8px;">📤 Invite More Friends</button>
+        <button class="cta-button secondary" style="margin-top:8px;">Go to Home</button>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">Referral Success • Celebration with reward summary and streak bonus</div>
+</div>
+
+<!-- Screen 8: Progress Tracker -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;">
+      <div class="header-home"><h2>Your Progress</h2></div>
+      <div class="progress-header">
+        <div>
+          <div style="font-size:13px;color:var(--text-secondary);">Monthly Referrals</div>
+          <div style="font-size:28px;font-weight:700;color:var(--text);">3 <span style="font-size:16px;font-weight:400;color:var(--text-secondary);">/ 5</span></div>
+          <div style="font-size:12px;color:var(--text-secondary);">Target: 5 referrals this month</div>
+        </div>
+        <div class="progress-ring">
+          <div class="progress-ring-inner">
+            <div class="num">60%</div>
+            <div class="lbl">Goal</div>
+          </div>
+        </div>
+      </div>
+      <div class="milestone-track">
+        <div class="milestone">
+          <div class="milestone-dot completed">✓</div>
+          <div class="milestone-label">1st Referral</div>
+          <div class="milestone-reward">&#8377;500</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-dot completed">✓</div>
+          <div class="milestone-label">3rd Referral</div>
+          <div class="milestone-reward">&#8377;500</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-dot">3</div>
+          <div class="milestone-label">5th Referral</div>
+          <div class="milestone-reward">&#8377;500 Bonus</div>
+        </div>
+        <div class="milestone">
+          <div class="milestone-dot locked">★</div>
+          <div class="milestone-label">10th Referral</div>
+          <div class="milestone-reward">&#8377;1,000 + Badge</div>
+        </div>
+      </div>
+      <div style="padding:16px;background:var(--surface);border-radius:14px;border:1px solid var(--border);margin:16px 0;">
+        <h4 style="font-size:14px;font-weight:600;margin-bottom:10px;">📊 This Month</h4>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;">
+          <span style="font-size:13px;color:var(--text-secondary);">Referrals sent</span>
+          <span style="font-size:13px;font-weight:600;">7</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;">
+          <span style="font-size:13px;color:var(--text-secondary);">Friends signed up</span>
+          <span style="font-size:13px;font-weight:600;">4</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;">
+          <span style="font-size:13px;color:var(--text-secondary);">Successful purchases</span>
+          <span style="font-size:13px;font-weight:600;color:var(--success);">3</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:6px 0;">
+          <span style="font-size:13px;color:var(--text-secondary);">Total earnings this month</span>
+          <span style="font-size:13px;font-weight:600;color:var(--success);">&#8377;1,500</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">Progress Tracker • Milestones with visual ring and streak bonus</div>
+</div>
+
+<!-- Screen 9: Empty State -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;">
+      <div class="header-home"><h2>Refer & Earn</h2></div>
+      <div class="empty-state">
+        <div class="empty-icon">🤝</div>
+        <div class="empty-title">No referrals yet</div>
+        <div class="empty-text">Invite your nursing friends to NPrep. When they purchase, you both get rewarded!</div>
+        <div style="display:flex;gap:8px;margin:12px 0;">
+          <div style="padding:12px 20px;background:#ede9fe;border-radius:12px;text-align:center;flex:1;">
+            <div style="font-size:20px;font-weight:700;color:var(--primary);">500</div>
+            <div style="font-size:11px;color:var(--text-secondary);">You earn</div>
+          </div>
+          <div style="padding:12px 20px;background:#d1fae5;border-radius:12px;text-align:center;flex:1;">
+            <div style="font-size:20px;font-weight:700;color:var(--success);">1,000</div>
+            <div style="font-size:11px;color:var(--text-secondary);">Friend saves</div>
+          </div>
+        </div>
+        <button class="cta-button primary">📤 Invite Your First Friend</button>
+        <div style="margin-top:20px;padding:16px;background:var(--surface);border-radius:12px;border:1px solid var(--border);width:100%;">
+          <h4 style="font-size:13px;font-weight:600;margin-bottom:8px;">How it works</h4>
+          <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;">
+            1. Share your unique referral link<br>
+            2. Friend signs up and purchases any plan<br>
+            3. You earn &#8377;500, friend gets &#8377;1,000 off
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">Empty State • First-time user sees rewards and how it works</div>
+</div>
+
+<!-- Screen 10: Friend Landing Page -->
+<div class="mockup-group">
+  <div class="phone">
+    <div class="phone-notch"></div>
+    <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+    <div class="screen" style="background:#f8f9fc;padding:0;">
+      <div class="landing-header">
+        <div class="landing-avatar">👩</div>
+        <div class="friend-name">Recommended by Priya Sharma</div>
+        <div class="offer-text">Get &#8377;1,000 Off</div>
+        <div class="offer-sub">on NPrep GOLD • 1 Year Full Access</div>
+        <div style="display:flex;justify-content:center;gap:12px;margin-top:16px;">
+          <div style="padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:100px;font-size:12px;">📚 30,000+ MCQs</div>
+          <div style="padding:6px 14px;background:rgba(255,255,255,0.15);border-radius:100px;font-size:12px;">🎥 AIIMS Faculty</div>
+        </div>
+      </div>
+      <div style="padding:20px;">
+        <div style="display:flex;gap:12px;padding:16px;background:#fff;border-radius:12px;border:1px solid var(--border);">
+          <span style="font-size:24px;">💬</span>
+          <div style="font-size:13px;color:var(--text-secondary);line-height:1.5;">
+            "Maine NPrep se padhai ki aur bahut helpful raha. AIIMS ke faculty se concepts clear hote hain. Mera referral code use karo aur discount paao!"
+            <div style="font-weight:600;color:var(--text);margin-top:6px;">— Priya Sharma</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin:16px 0;">
+          <div style="flex:1;padding:16px;text-align:center;background:var(--surface);border-radius:12px;border:1px solid var(--border);">
+            <div style="font-size:13px;color:var(--text-secondary);">Original Price</div>
+            <div style="font-size:16px;text-decoration:line-through;color:#999;">&#8377;15,999</div>
+          </div>
+          <div style="flex:1;padding:16px;text-align:center;background:#ede9fe;border-radius:12px;border:1px solid #c4b5fd;">
+            <div style="font-size:13px;color:var(--primary-dark);">Your Price</div>
+            <div style="font-size:20px;font-weight:700;color:var(--primary);">&#8377;14,999</div>
+          </div>
+        </div>
+        <button class="cta-button primary" style="font-size:15px;">🎯 Claim Your Discount</button>
+        <p style="text-align:center;font-size:11px;color:#999;margin-top:8px;">Limited time offer. Valid only through referral link.</p>
+        <div style="margin-top:16px;display:flex;justify-content:center;gap:20px;font-size:12px;color:var(--text-secondary);">
+          <span>🔒 Secure</span>
+          <span>✅ Instant Access</span>
+          <span>📱 Mobile Friendly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mockup-label">Friend Landing Page • Personalized with referrer's name, discount, social proof</div>
+</div>
+
+</div>
+
+<p style="margin-top:48px;font-size:14px;color:#999;text-align:center;">NPrep Referral Experience • V1 Mobile Mockups • Designed for iOS + Android</p>
+</body>
+</html>
